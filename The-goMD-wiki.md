@@ -1,6 +1,4 @@
-# The goMD Wiki.
-
-## Using goMD
+# Using goMD
 
 In general, goMD is called in the following way:
 
