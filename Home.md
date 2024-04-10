@@ -12,7 +12,10 @@ In general, goMD is called in the following way:
 gomd [-skip=X -begin=Y] task molfilename trajname task_specific_arguments
 ```
 
-The format of both the moleculefile (PDB, GRO and XYZ are supported) as well as that of the trajectory (DCD, multiPDB, multiXYZ,old-AMBER, and XTC are supported, XTC requires the xdrfile library), are determined by the respective file's extension. X and Y are integers which allow to read only every X frames, and to start reading in the Yth frame.
+The format of both the moleculefile as well as that of the trajectory are determined by the respective file's extension. X and Y are integers which allow to read only every X frames, and to start reading in the Yth frame. By default, goMD starts reading from the first frame, and doesn't skip any frame between reads.
+
+* Supported formats for the molecule file are: PDB, GRO and XYZ
+* Supported formats for the trajectory file are: DCD, multi-PDB, multi-XYZ, old-AMBER (crd) and XTC. XTC requires the xdrfile library, which is included in the binary distribution.
 
 The tasks_specific_arguments often involve goMD selections
 
