@@ -274,7 +274,7 @@ This will print, for each frame in traj.xtc, the angle between the best plane pa
 
 
 
-## FixGMX
+### FixGMX
 Will print a "fixed" version a Gromacs PDB, with the chains restored, and exit. The chain identifiers will be added in the following way: The first lines will be assigned chain "A". Whenever the residue number of a residue is smaller than the residue number of a previous residue, a new chain will be assumed, which will be assigned the chain "B", and so on with "C", "D", etc. This task doesn't require a trajectory. Nevertheless, goMD always expects a trajectory to be given. Since goMD accepts PDB-formatted trajectories, the solution to this problem is to simply give the structure twice.
 
 ```
@@ -367,7 +367,7 @@ Will print, for each frame, the ID of the residues that form part of the interfa
 A python script is provided to plot this data (See section plotting).
 
 
-### LOVO superposition calculation
+## LOVO superposition calculation
 
  While not strictly a task, goMD can employ LOVO ( 10.1371/journal.pone.0119264\n, 10.1186/1471-2105-8-306) to find the optimal atoms from a selection to superimpose. LOVO is invoked with the option 
 
