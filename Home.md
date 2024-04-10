@@ -87,6 +87,23 @@ gomd RMSD file.pdb traj.dcd  "122-143 A CA,C,O,N"
 For each frame in traj.dcd, it will print -to the standard output- the RMSD for the selection (backbone of the residues 122-143 of the chain A) against the same selection in file.pdb
 
 
+### RMSF
+
+Obtains the RMSF (root of the mean square fluctuations) of the given selection along the trajectory. As these values are not defined for each frame, goMD will print zeros to the screen while frames are processed. The RMSF values will be written in the end to a file named _RMSF.dat_
+
+```	
+gomd RMSF pdbname trajname "selection"
+```
+
+* Example
+
+```
+gomd rmsf file.pdb traj.xtc "1-153 ALL CA"
+```
+
+Will write the RMSF of the alpha-carbons of residues 1-153 of all chains to a file named RMSF.dat.
+
+
 ### PerAtomRMSD
 
 Obtains the per-atom RSD of the given selections against the coordinates in the reference PDB for those atoms.
