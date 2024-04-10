@@ -27,6 +27,38 @@ Examples of valid selections are:
 * "1,3-10 B ALL" This selects all atoms from residues 1 and 3 to 10 in the chain B.
 
 
+## goMD output
+
+Most of the goMD tasks (see below) will print the results to the screen, one line of output per frame.
+Each line contains the frame number (starting from 0) and the output fields. These will depend on the task,
+and on the selections given. For instance, this call:
+
+```
+gomd distance file.pdb traj.dcd "1 A CA" "20 A CA" "2 A ALL" "30 A ALL"
+```
+
+Will print several lines (as many as frames in traj.dcd). Each lines will be of the form:
+
+```
+N  distance_1-20  distance_2-30
+```
+
+Where N is the frame number, distance_1-20 is the distance between the alpha carbons of the residues 1 and 20 of the chain A (first and second selection) and distance_2-30 will be the distance between the centers of mass of residues 2 and 30 of the chain A (third and fourth selections)
+
+A few lines of output could be:
+
+```
+0  10.340  12.011
+1   9.800  13.001
+2  11.501  11.587
+...
+```
+
+
+Other tasks will print different amounts of numbers per line (for instance, the task Angle prints 1 number for every 3 selections it is given). Note that the included script _plots.py_ has been written to plot this sort of data. (see below).
+
+There are a few cases where a task does not print useful information in this fashion. The RDF tasks, which calculates radial distribution functions, does not produce useful output for each frame. Rather, all the frames are combined to produce the output. In this task, each Nth line will contain the "updated" RDF of the N lines read so far. This means that only the last line contains the RDF for the whole trajectory.
+
 
 ## Tasks
 
