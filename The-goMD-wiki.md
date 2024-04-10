@@ -281,7 +281,7 @@ Will print a "fixed" version a Gromacs PDB, with the chains restored, and exit. 
 gomd fixgmx pdbname pdbname
 ```
 
-*Example
+* Example
 
 ```
 gomd fixgmx file.pdb file.pdb
