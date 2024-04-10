@@ -30,7 +30,9 @@ Examples of valid selections are:
 
 ## Tasks
 
-### RMSD: Obtains the RMSD of the given selections against the coordinates in the reference PDB file for those selections.
+### RMSD
+
+Obtains the RMSD of the given selections against the coordinates in the reference PDB file for those selections.
 
 ```	
 gomd RMSD pdbname trajname "selection1" "selection2" ... "selectionN"
@@ -44,7 +46,9 @@ gomd RMSD file.pdb traj.dcd  "122-143 A CA,C,O,N"
 For each frame in traj.dcd, it will print -to the standard output- the RMSD for the selection (backbone of the residues 122-143 of the chain A) against the same selection in file.pdb
 
 
-### PerAtomRMSD: Obtains the per-atom RSD of the given selections against the coordinates in the reference PDB for those atoms.
+### PerAtomRMSD
+
+Obtains the per-atom RSD of the given selections against the coordinates in the reference PDB for those atoms.
 
 ```	
 	gomd PerAtomRMSD pdbname trajname "selection" 
@@ -60,7 +64,9 @@ For each frame in traj.xtc, it will print -to the standard output- the RSD for t
 
 
 
-* PerResidueRMSD: Obtains the per-residue RSMD of the given chains against the coordinates in the reference PDB for those residues.
+### PerResidueRMSD
+
+Obtains the per-residue RSMD of the given chains against the coordinates in the reference PDB for those residues.
 Chains are given as a single string, e.g. "ABC". If the string "ALL" is given, all chains are considered. Additionally the name of a backbone atom that is present in all residues needs to be given (e.g. "CA" for atomistic structures and "BB" for Martini 3 structures). The third argument "com"  can be additionally given. If given, it will cause goMD to compute the distance between the center of mass of each residue to the center of mass of the residue in the reference structure.
 
 ```	
@@ -75,7 +81,9 @@ Chains are given as a single string, e.g. "ABC". If the string "ALL" is given, a
 Will print, for each frame, the per-residue RMSD of each residue in chains A and B against the residue in file.pdb. The name "BB" is the name of a backbone atom, in this case, the name of the Martini 3 name for the backbone bead.
 
 
-* dRMSD: Obtains the _dimer RMSD_, a measure of rigid-body inter-monomer motion between 2 monomers of an **homodimeric** protein. Requires 3 selection: The superposition selection for the first monomer, the superposition selection for the second monomer (for instance, LOVO-determined selections) and a selection for determining the RMSD of either of the 2 monomers.
+### dRMSD
+
+Obtains the _dimer RMSD_, a measure of rigid-body inter-monomer motion between 2 monomers of an **homodimeric** protein. Requires 3 selection: The superposition selection for the first monomer, the superposition selection for the second monomer (for instance, LOVO-determined selections) and a selection for determining the RMSD of either of the 2 monomers.
 
 
 ```	
