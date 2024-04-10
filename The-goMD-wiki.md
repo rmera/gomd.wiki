@@ -1,3 +1,7 @@
+# Units
+
+goMD uses Angstroems for lenght and degrees for angles.
+
 # Using goMD
 
 In general, goMD is called in the following way:
@@ -6,7 +10,7 @@ In general, goMD is called in the following way:
 gomd [-skip=X -begin=Y] task molfilename trajname task_specific_arguments
 ```
 
-The format of both the moleculefile (PDB, GRO and XYZ are supported) as well as that of the trajectory (DCD, multiPDB, multiXYZ,old-AMBER, and XTC are supported, XTC requires the xdrfile library), are determined by the respective file's extension. X and Y are integers.
+The format of both the moleculefile (PDB, GRO and XYZ are supported) as well as that of the trajectory (DCD, multiPDB, multiXYZ,old-AMBER, and XTC are supported, XTC requires the xdrfile library), are determined by the respective file's extension. X and Y are integers which allow to read only every X frames, and to start reading in the Yth frame.
 
 The tasks_specific_arguments often involve goMD selections
 
@@ -83,13 +87,13 @@ For each frame in traj.dcd, it will print -to the standard output- the RMSD for 
 Obtains the per-atom RSD of the given selections against the coordinates in the reference PDB for those atoms.
 
 ```	
-	gomd PerAtomRMSD pdbname trajname "selection" 
+gomd PerAtomRMSD pdbname trajname "selection" 
 ```
 
 #### Example
 
 ```
-   gomd peratomrmsd file.pdb traj.xtc "1-10 B CA"
+gomd peratomrmsd file.pdb traj.xtc "1-10 B CA"
 ```
 
 For each frame in traj.xtc, it will print -to the standard output- the RSD for the all the atoms in the selection selection (backbone of against the corresponding atoms in file.pdb.
@@ -102,13 +106,13 @@ Obtains the per-residue RSMD of the given chains against the coordinates in the 
 Chains are given as a single string, e.g. "ABC". If the string "ALL" is given, all chains are considered. Additionally the name of a backbone atom that is present in all residues needs to be given (e.g. "CA" for atomistic structures and "BB" for Martini 3 structures). The third argument "com"  can be additionally given. If given, it will cause goMD to compute the distance between the center of mass of each residue to the center of mass of the residue in the reference structure.
 
 ```	
-	gomd  PerResidueRMSD pdbname trajname "chains" "backboneatomname"
+gomd  PerResidueRMSD pdbname trajname "chains" "backboneatomname"
 ```
  
 #### Example
 
 ```
- gomd perresiduermsd file.pdb traj.xtc "AB" "BB"
+gomd perresiduermsd file.pdb traj.crd "AB" "BB"
 ```
 Will print, for each frame, the per-residue RMSD of each residue in chains A and B against the residue in file.pdb. The name "BB" is the name of a backbone atom, in this case, the name of the Martini 3 name for the backbone bead.
 
@@ -131,51 +135,101 @@ gomd drmsd file.pdb traj.dcd "1-10,20-35,40,42,45-50 A CA" "1-11,20-33,40,44-50 
 Will calculate the dRMSD for the alpha carbons of residues 1-55, based in the superposition of selection 1 for monomer A, and selection 2 for monomer B.
 
 
-* ClosestN: Given a selection, plots the distances for the closest N of an also given list of residue names to the selection, for each frame.
+### ClosestN
+Given a selection, plots the distances for the closest N of an also given list of residue names to the selection, for each frame.
 
 ```
-	./gomd [-skip=X -begin=Y] ClosestN pdbname xtcname "selection" "residuename1 residuename2 residuenameM" N
+gomd ClosestN pdbname xtcname "selection" "residuename1 residuename2 residuenameM" N
 ```
 
-	Where N is a positive integer. Residue names are given in 3 letter format (ASP, HIS, etc). The name for the water molecules will vary with the force-field used (SOL, HOH, WAT, etc). Distances of a residue with itself will not be considered.   
+Where N is a positive integer. Residue names are given in 3 letter format and refer to the residues that will be considered solvent (commonly, water). Keep in mind that the name for the water molecules will vary with the force-field used (SOL, HOH, WAT, etc). Distances of a residue with itself will not be considered.   
 
-
-* WithinCutoff: Similar to the previous but returns the number of residues of the type residuename1 or residuename2, etc within R Angstroms of selection in each frame.
-
-```
-	./gomd [-skip=X -begin=Y] WhithinCutoff pdbname xtcname "selection" "residuename1 residuename2 residuenameM" R
-```
-
-	Where R is a positive float. The rest of the syntax is equivalent to that for ClosestN.
-
-
-* RDF: Similar to the previous but obtains the RDF or MDDF (depending on whether the selection contains one atom, or more, respectively) for residues of the type residuename1 or residuename2, with respect to the selection "selection". Note that goMD's definition of MDDF reduces to the RDF if they selection is sphertically symmetric.
+#### Example
 
 ```
-	./gomd [-skip=X -begin=Y] RDF  pdbname xtcname "selection" "residuename1 residuename2 residuenameM" 
+gomd closestn file.pdb traj.dcd "124 A ALL" "HOH" 5
 ```
 
-* Distance: Obtains the distance between pairs of selections for each frame of the trajectory. 
- An even number of selections must be given. If a selection has more than one atom, the center of mass for that selection is used.
+This will print, for each frame, the distances (in A) to the 5 closest waters molecules (Residue name HOH) to any atom of the residue 124, chain A, (note that the distances printed may correspond to different water molecules in different frames)
+
+
+### WithinCutoff
+Similar to the previous but returns the number of residues of the type residuename1 or residuename2, etc within R Angstroms of selection in each frame.
 
 ```
-	./gomd [-skip=X -begin=Y] distance pdbname xtcname "selection1" "selection2" ... "selectionN" 
+gomd WhithinCutoff pdbname xtcname "selection" "residuename1 residuename2 residuenameM" R
 ```
+
+Where R is a positive float. The rest of the syntax is equivalent to that for ClosestN.
+
+#### Example
+```
+gomd withincutoff file.pdb traj.crd "124 A ALL" "HOH" 4.5
+```
+
+This will print, for each frame, the number of water molecules found within 4.5 A of any atom of the residue 124, chain A.
+
+
+### RDF
+
+Similar to the previous but obtains the RDF (radial distribution function) or MDDF (minimum distance distribution function), depending on whether the selection contains one atom, or more, respectively. The RDF or MDDF will be obtained for residues of the type residuename1 or residuename2, with respect to the selection "selection". Note that goMD's definition of MDDF reduces to the RDF if they selection is sphertically symmetric.
+
+```
+gomd RDF  pdbname xtcname "selection" "residuename1 residuename2 residuenameM" 
+```
+
+#### Example
+
+```
+gomd rdf file.pdb traj.xtc "63 B ALL" "HOH"
+```
+
+This will calculate the MDDF (as the selection contains a whole residue) for water molecules around any atom of the residue 63, chain B.
+Note that, for each frame, the MDDF with the trajectory _so far_ will be printed. I.e. only the final line printed will correspond to the MDDF for the whole trajectory.
+
+
+### Distance 
+
+Obtains the distance between pairs of selections for each frame of the trajectory. 
+An even number of selections must be given. If a selection has more than one atom, the center of mass for that selection will be used.
+
+```
+gomd distance pdbname xtcname "selection1" "selection2" ... "selectionN" 
+```
+
+#### Example
+
+```
+gomd distance file.pdb traj.dcd "21 A ALL" "30 A ALL"  "124 A CA" "124 B CA"
+```
+
+This will print, for each frame, 2 distances: That between the centers of mass of residues 21 and 30, chain A., and that between the alpha carbons of residues 124 in chain A and B.
+
 	
 
-* Angle: Obtains the angle between triplets of consecutive selections selections, for each frame of the trajectory.  
-	The number of given selections must be a multiple of 4. .  If a selection has more than one atom, the center of mass for that selection is used.
+
+### Angle 
+Obtains the angle between triplets of consecutive selections selections, for each frame of the trajectory.  
+The number of given selections must be a multiple of 3. If a selection has more than one atom, the center of mass for that selection is used.
 
 ```
-	./gomd [-skip=X -begin=Y] angle pdbname xtcname "selection1" "selection2" "selection3" ... "selectionN" 
+gomd angle pdbname xtcname "selection1" "selection2" "selection3" ... "selectionN" 
 ```
 
-
-
-* Dihedral: Obtains the dihedral angles between consecutive quadruplets of selections (i.e. the number of selections given must be a multiple of 4. If a selection has more than one atom, the center of mass for that selection is used.
+### Example
 
 ```
-./gomd [-skip=X -begin=Y ] dihedral pdbname xtcname "selection1" "selection2" "selection3" "selection4" ...  "selectionN"
+gomd angle file.pdb traj.dcd "63 A ND2" "154 A ZN" "80 A ND2"
+```
+This will print, for each frame, the angle between the delta 2 nitrogen of residue 63, the Zn(II) 154 and the delta 2 nitrogen of residue 80. Note that more angles can be requested by simply adding triplets of selections. All angles requested will be printed, in order, in each line.
+
+
+### Dihedral
+
+Obtains the dihedral angles between consecutive quadruplets of selections (i.e. the number of selections given must be a multiple of 4. If a selection has more than one atom, the center of mass for that selection is used.
+
+```
+gomd dihedral pdbname xtcname "selection1" "selection2" "selection3" "selection4" ...  "selectionN"
 ```
 
 
