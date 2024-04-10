@@ -299,47 +299,12 @@ gomd super pdbname xtcname "selection"
 ```
 
 
-
 ### Average 
 
 Prints the averaged structure over the trajectory (for each atom, the coordinates will be the average coordinates over the trajectory). Note that this task does not take a goMD selection.
 
 ```
 gomd average pdbname xtcname 
-```
-
-
-### DistancesHisto 
-Obtains frequency histograms for all inter-residue distances with bins of with _step_ (default 0.1 A) and running from 0 to _end_ A (default 16) . It does not take a goChem selection, but a keyword indicating whether the distances are to be calculated based on center of mass (com), geometric center (centroid) or an atom in the backbone (bb). In any case, the backbone atom (i.e. the name of an atom present in all residues) needs to be known. If it is not be given. goMD will try to guess it. The histograms are printed as a JSON-formatted file, while the numbers printed to the standard output (screen) are meaningless.
-
-
-```
-gomd DistancesHisto pdbname xtcname com/centroid/bb BBName step end
-```
-
-* Examples
-
-```
-gomd distanceshisto file.pdb traj.dcd bb CA 0.1 15
-```
-
-This will obtain distances histograms for all inter-residue distances considering alpha-carbon distances. The histograms will run from 0 to 15 A, with a bin width of 0.1 A.
-
-```
-gomd distanceshisto file.pdb traj.dcd com BB 
-```
-
-This will obtain distnaces histograms fro all inter-residue distances considering center of mass distances. The backbone atom given is BB (corresponding to the name of the Backbone bead in Martini 3).
-
-
-
-
-### RamaHisto
-Obtains frequency histograms for all Ramachandran angles int he protein, which are printed as a JSON file.  As Ramachandran angles are not defined in Martni 3 protein models, this task will not work for those systems. **This feature/task is experimental**
-
-
-```
-gomd Ramahisto pdbname xtcname 
 ```
 
 
