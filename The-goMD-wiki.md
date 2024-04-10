@@ -8,39 +8,88 @@ gomd [-skip=X -begin=Y] task molfilename trajname task_specific_arguments
 
 The format of both the moleculefile (PDB, GRO and XYZ are supported) as well as that of the trajectory (DCD, multiPDB, multiXYZ,old-AMBER, and XTC are supported, XTC requires the xdrfile library), are determined by the respective file's extension. X and Y are integers.
 
-The tasks_specific_arguments often involve goMD selections (see below)
+The tasks_specific_arguments often involve goMD selections
 
 In most cases, the tasks calculate one or more properties (distance, angle, Ramachandran angles, etc) on one or more goMD selections, for each frame. Thus, goMD will print a series of numbers for each frame read.
 There are some exceptions to this behavior, for properties that only make sense for a set of frames, such as the RMSF or the RDF. In those cases, the numbers are still printed, but are irrelevant. Only the last set of number printed, corresponding to the last frame, are meaningful (in the case of RDF) or a separate file is written with the relevant data (in the case of the RMSF).
 
-Detailed instructions for each tasks follow:
+## Selections
 
-* RMSD: Obtains the RMSD of the given selections against the coordinates in the reference PDB file for those selections.
+goMD selections are defined in the following way: "RESID1,RESID2,RESID3-RESID3+N,RESIDN CHAIN ATNAME1,ATNAME2" (quotation marks included).
+RESID are residue numbers (values for the residue identifier field in a PDB file). They can be separated by commas or, to specify a range, with dashes: 12,13,120,125-128,145  The former would select the residues 12,13,120,125,126,127,128,145
+CHAIN must be a chain identifier such as "A". If chain is "ALL", every chain will be used.
+ATNAME is a PDB atom name such as CA (alpha carbon). Hydrogen names may vary with the force-field employed. if ALL is given, as the first atom name, all atoms in the selected residues will be considered.
 
-```	
-	./gomd [-skip=X -begin=Y] RMSD pdbname xtcname "selection1" "selection2" ... "selectionN"
-```
+Examples of valid selections are:
 
-* PerAtomRMSD: Obtains the per-atom RSD of the given selections against the coordinates in the reference PDB for those atoms.
-
-```	
-	./gomd [-skip=X -begin=Y] PerAtomRMSD pdbname xtcname "selection" 
-```
+* "3-20 A C,CA,N,O" This selects all backbone atoms for the residues 3 to 20 in the chain A.
+* "1,5,10,14 ALL CA"  This selects the alpha carbon from residues 1,5,10 and 14 in all chains.
+* "1,3-10 B ALL" This selects all atoms from residues 1 and 3 to 10 in the chain B.
 
 
-* PerResidueRMSD: Obtains the per-residue RSMD of the given chains agains the coordinates in the reference PDB for those residues.
-Chains are given as a single string, e.g. "ABC". If the string "ALL" is given, all chains are considered. Additionally the name of a backbone atom that is present in all residues needs to be given (e.g. "CA" for atomistic structures and "BB" for Martini 3 structures).
 
-```	
-	./gomd [-skip=X -begin=Y] PerResidueRMSD pdbname xtcname "chains" "backboneatomname"
-```
+## Tasks
 
-* dRMSD: Obtains the _dimer RMSD_, a measure of rigid-body inter-monomer motion between 2 monomers of a protein. Requires 3 selection: The superposition selection for the first monomer, the superposition selection for the second monomer (for instance, LOVO-determined selections) and a selection for determining the RMSD of either of the 2 monomers (for instance, the backbone atoms or the alpha carbons)
-
+### RMSD: Obtains the RMSD of the given selections against the coordinates in the reference PDB file for those selections.
 
 ```	
-	./gomd [-skip=X -begin=Y] dRMSD pdbname xtcname "supermono1" "supermono2" "RMSDmonox"
+gomd RMSD pdbname trajname "selection1" "selection2" ... "selectionN"
 ```
+
+#### Example
+
+```
+gomd RMSD file.pdb traj.dcd  "122-143 A CA,C,O,N"
+```
+For each frame in traj.dcd, it will print -to the standard output- the RMSD for the selection (backbone of the residues 122-143 of the chain A) against the same selection in file.pdb
+
+
+### PerAtomRMSD: Obtains the per-atom RSD of the given selections against the coordinates in the reference PDB for those atoms.
+
+```	
+	gomd PerAtomRMSD pdbname trajname "selection" 
+```
+
+#### Example
+
+```
+   gomd peratomrmsd file.pdb traj.xtc "1-10 B CA"
+```
+
+For each frame in traj.xtc, it will print -to the standard output- the RSD for the all the atoms in the selection selection (backbone of against the corresponding atoms in file.pdb.
+
+
+
+* PerResidueRMSD: Obtains the per-residue RSMD of the given chains against the coordinates in the reference PDB for those residues.
+Chains are given as a single string, e.g. "ABC". If the string "ALL" is given, all chains are considered. Additionally the name of a backbone atom that is present in all residues needs to be given (e.g. "CA" for atomistic structures and "BB" for Martini 3 structures). The third argument "com"  can be additionally given. If given, it will cause goMD to compute the distance between the center of mass of each residue to the center of mass of the residue in the reference structure.
+
+```	
+	gomd  PerResidueRMSD pdbname trajname "chains" "backboneatomname"
+```
+ 
+#### Example
+
+```
+ gomd perresiduermsd file.pdb traj.xtc "AB" "BB"
+```
+Will print, for each frame, the per-residue RMSD of each residue in chains A and B against the residue in file.pdb. The name "BB" is the name of a backbone atom, in this case, the name of the Martini 3 name for the backbone bead.
+
+
+* dRMSD: Obtains the _dimer RMSD_, a measure of rigid-body inter-monomer motion between 2 monomers of an **homodimeric** protein. Requires 3 selection: The superposition selection for the first monomer, the superposition selection for the second monomer (for instance, LOVO-determined selections) and a selection for determining the RMSD of either of the 2 monomers.
+
+
+```	
+gomd  dRMSD pdbname xtcname "super4mono1" "super4mono2" "RMSDmonox"
+```
+
+#### Example
+
+```
+gomd drmsd file.pdb traj.dcd "1-10,20-35,40,42,45-50 A CA" "1-11,20-33,40,44-50 B CA" "1-55 A CA"
+```
+
+Will calculate the dRMSD for the alpha carbons of residues 1-55, based in the superposition of selection 1 for monomer A, and selection 2 for monomer B.
+
 
 * ClosestN: Given a selection, plots the distances for the closest N of an also given list of residue names to the selection, for each frame.
 
@@ -319,13 +368,6 @@ Chains are given as a single string, e.g. "ABC". If the string "ALL" is given, a
 
 Where N is a number larger than 0, and will become the number of frames skipped during the LOVO procedure. The task will be performed afterwards. Reasonable task options are "stop" (does nothing after printing the LOVO results) and "super" (which will superimpose the whole trajectory based on the index determined in the LOVO procedure).
 
-### Selections: 
-Most goMD tasks work in terms of goMD selections.
-
-goMD selections are defined in the following way: "RESID1,RESID2,RESID3-RESID3+N,RESIDN CHAIN ATNAME1,ATNAME2"
-RESID are residue numbers. They can be separated by commas or, to specify a range, with dashes: 12,13,120,125-128,145  The former would select the residues 12,13,120,125,126,127,128,145
-CHAIN must be a chain identifier such as "A". If chain is "ALL", every chain will be used.
-ATNAME is a PDB atom name such as CA (alpha carbon). Hydrogen names may vary with the forcefield employed. if ALL is given, as the first atom name, all atoms in the selected residues will be consiered.
 
 ## Plotting the results
 
