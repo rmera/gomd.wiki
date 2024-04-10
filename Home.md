@@ -1,8 +1,8 @@
-# This is the goMD wiki!
+
 
 # Units
 
-goMD uses Angstroems for lenght and degrees for angles.
+goMD uses Angstroems for lengths and degrees for angles.
 
 # Using goMD
 
