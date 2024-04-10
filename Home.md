@@ -138,25 +138,6 @@ gomd perresiduermsd file.pdb traj.crd "AB" "BB"
 ```
 Will print, for each frame, the per-residue RMSD of each residue in chains A and B against the residue in file.pdb. The name "BB" is the name of a backbone atom, in this case, the name of the Martini 3 name for the backbone bead.
 
-
-### dRMSD
-
-Obtains the _dimer RMSD_, a measure of rigid-body inter-monomer motion between 2 monomers of an **homodimeric** protein. Requires 3 selection: The superposition selection for the first monomer, the superposition selection for the second monomer (for instance, LOVO-determined selections) and a selection for determining the RMSD of either of the 2 monomers.
-
-
-```	
-gomd  dRMSD pdbname xtcname "super4mono1" "super4mono2" "RMSDmonox"
-```
-
-* Example
-
-```
-gomd drmsd file.pdb traj.dcd "1-10,20-35,40,42,45-50 A CA" "1-11,20-33,40,44-50 B CA" "1-55 A CA"
-```
-
-Will calculate the dRMSD for the alpha carbons of residues 1-55, based in the superposition of selection 1 for monomer A, and selection 2 for monomer B.
-
-
 ### ClosestN
 Given a selection, plots the distances for the closest N of an also given list of residue names to the selection, for each frame.
 
