@@ -223,7 +223,6 @@ This will print, for each frame, the angle between the delta 2 nitrogen of resid
 
 
 ### Dihedral
-
 Obtains the dihedral angles between consecutive quadruplets of selections (i.e. the number of selections given must be a multiple of 4. If a selection has more than one atom, the center of mass for that selection is used.
 
 ```
@@ -241,7 +240,6 @@ Note that more dihedrals can be requested by adding more quadruplets of selectio
 
 
 ### Shape 
-
 Obtains the Planarity (oblate distortion) an Elongation (prolate distorion) percentages for the selections.
 
 ```
@@ -258,7 +256,6 @@ This will print, for each frame in traj.crd, 4 numbers: The planarity and elonga
 
 
 ### PlanesAngle
-
 For every 2 selections, calculate the best plane passing through the atoms of each selection, and then returns the angles (in degrees) between the normal vector to each plane. An even number of selections must be given.
 
 
@@ -267,71 +264,136 @@ gomd planesangle pdbname xtcname "selection1" "selection2" ... "selection(N-1)" 
 ```
 
 
-
-
-* FixGMX: Will print a "fixed" version a Gromacs PDB, with the chains restored, and exit. The chain identifiers will be added in the following way: The first lines will be assigned chain "A". Whenever the residue number of a residue is smaller than the residue number of a previous residue, a new chain will be assumed, which will be assigned the chain "B", and so on with "C", "D", etc.
+* Example
 
 ```
-	./gomd fixgmx pdbname
+gomd planesangle file.pdb traj.xtc "90-96,100-110,114-120 A CA" ""90-96,100-110,114-120 F CA"
 ```
 
-* Super: Superimposes the whole trajectory to the reference structure considering the atoms in selection to calculate the superposition. In order to employ the LOVO procedure, instead of defining a selection, use the *-lovo* option (see below).
+This will print, for each frame in traj.xtc, the angle between the best plane passing through the alpha carbons of residues 90-96,100-110 and 114-120 of the chain A, and the best plane passing though the alpha carbons of the same residues, in the chain F. 
+
+
+
+## FixGMX
+Will print a "fixed" version a Gromacs PDB, with the chains restored, and exit. The chain identifiers will be added in the following way: The first lines will be assigned chain "A". Whenever the residue number of a residue is smaller than the residue number of a previous residue, a new chain will be assumed, which will be assigned the chain "B", and so on with "C", "D", etc. This task doesn't require a trajectory. Nevertheless, goMD always expects a trajectory to be given. Since goMD accepts PDB-formatted trajectories, the solution to this problem is to simply give the structure twice.
 
 ```
-	./gomd super pdbname xtcname "selection"
+gomd fixgmx pdbname pdbname
+```
+
+*Example
+
+```
+gomd fixgmx file.pdb file.pdb
+```
+
+Will print a new PDB file called _Fixed-file.pdb_ containing a PDB-standard-formatted version of the Gromacs-PDB-formatted file.pdb, including the chain fields. Note that file.pdb is given twice.
+
+
+### Super
+
+Superimposes the whole trajectory to the reference structure considering the atoms in selection to calculate the superposition. In order to employ the LOVO procedure, instead of defining a selection, use the *-lovo* option (see below). Will save the superimposed trajectory in DCD format and print meaningless numbers (zeroes) to the screen.
+
+```
+gomd super pdbname xtcname "selection"
 ```
 
 
-* Average: Prints the average structure over the trajectory
-```
-	./gomd [-skip=X -begin=Y ] average pdbname xtcname 
-```
 
-* DistancesHisto: Obtains frequency histograms for all inter-residue distances, from 0 to 16 A. It does not take a goChem selection, but a keyword indicating whether the distances are to be calculated based on center of mass (com) or an atom in the backbone (bb) the backbone atom to be used can be given, or goMD will try to guess it. The histograms are printed as a JSON file.
+### Average 
 
+Prints the averaged structure over the trajectory (for each atom, the coordinates will be the average coordinates over the trajectory). Note that this task does not take a goMD selection.
 
 ```
-	./gomd [-skip=X -begin=Y ] DistancesHisto pdbname xtcname com/bb [BBName]
+gomd average pdbname xtcname 
 ```
 
 
-* RamaHisto: Obtains frequency histograms for all Ramachandran angles int he protein, which are printed as a JSON file. **This feature/task is experimental**
+### DistancesHisto 
+Obtains frequency histograms for all inter-residue distances with bins of with _step_ (default 0.1 A) and running from 0 to _end_ A (default 16) . It does not take a goChem selection, but a keyword indicating whether the distances are to be calculated based on center of mass (com), geometric center (centroid) or an atom in the backbone (bb). In any case, the backbone atom (i.e. the name of an atom present in all residues) needs to be known. If it is not be given. goMD will try to guess it. The histograms are printed as a JSON-formatted file, while the numbers printed to the standard output (screen) are meaningless.
 
 
 ```
-	./gomd [-skip=X -begin=Y ] DistancesHisto pdbname xtcname com/bb [BBName]
+gomd DistancesHisto pdbname xtcname com/centroid/bb BBName step end
+```
+
+* Examples
+
+```
+gomd distanceshisto file.pdb traj.dcd bb CA 0.1 15
+```
+
+This will obtain distances histograms for all inter-residue distances considering alpha-carbon distances. The histograms will run from 0 to 15 A, with a bin width of 0.1 A.
+
+```
+gomd distanceshisto file.pdb traj.dcd com BB 
+```
+
+This will obtain distnaces histograms fro all inter-residue distances considering center of mass distances. The backbone atom given is BB (corresponding to the name of the Backbone bead in Martini 3).
+
+
+
+
+### RamaHisto
+Obtains frequency histograms for all Ramachandran angles int he protein, which are printed as a JSON file.  As Ramachandran angles are not defined in Martni 3 protein models, this task will not work for those systems. **This feature/task is experimental**
+
+
+```
+gomd Ramahisto pdbname xtcname 
 ```
 
 
-* InterByRes: Takes 2 selections and, for each frame, obtains the ID for the residues in each selection that are part of the interface between both selections in that frame, and whitespace. The residue IDs are returned as floats, but they are, of course, integer numbers. If both selections belong to different chains, the residues for the second selections need to be given as negative numbers, to avoid mixing up residues from different chains but the same residue ID. **This feature/task is experimental**.
+### InterByRes
+Takes 2 selections and, for each frame, prints the ID for the residues in each selection that are part of the interface between both selections in that frame. The residue IDs are returned as floatint point numbers (for instance 1.0, 50.0), but they are, of course, integer numbers, so the zero after the decimal point can be discarded safely. If both selections belong to different chains, the residues for the second selections will be printed as negative numbers, just do distinguish between chains.  **This feature/task is experimental**.
 
 ```
-	./gomd [-skip=X -begin=Y ] interByRes pdbname xtcname "selection1" "selection2"
+gomd interByRes pdbname xtcname "selection1" "selection2"
 ```
 
-* LOVO superposition calculation: While not strictly a task, goMD can employ LOVO ( 10.1371/journal.pone.0119264\n, 10.1186/1471-2105-8-306) to find the optimal atoms from a selection to superimpose. LOVO is invoked with the option 
+* Example 
 
 ```
-./gomd -lovo N task pdbname xtcname "selection"
+gomd interbyres file.pdb traj.dcd "1-30 A ALL" "1-30 B ALL"
 ```
 
-Where N is a number larger than 0, and will become the number of frames skipped during the LOVO procedure. The task will be performed afterwards. Reasonable task options are "stop" (does nothing after printing the LOVO results) and "super" (which will superimpose the whole trajectory based on the index determined in the LOVO procedure).
+Will print, for each frame, the ID of the residues that form part of the interface between residues 1-30 of the chain A and 1-30 of the chain B. Blank spaces will be written in place of residues _not_ in the interface. The residue IDs will be printed with a meaningless decimal point, and the residues of the chain B will be printed with a minus sign. Some lines from this run could be something like:
 
-### Selections: 
-Most goMD tasks work in terms of goMD selections.
+```
+0  1.0     5.0     7.0  8.0  10.0                                            -1.0       -4.0       -7.0        -10.0        
+1  1.0             7.0  8.0  10.0                                            -1.0           -5.0   -7.0        -10.0   
+2  1.0     5.0     7.0  8.0  10.0                                            -1.0       -4.0       -7.0                      
+```
 
-goMD selections are defined in the following way: "RESID1,RESID2,RESID3-RESID3+N,RESIDN CHAIN ATNAME1,ATNAME2"
-RESID are residue numbers. They can be separated by commas or, to specify a range, with dashes: 12,13,120,125-128,145  The former would select the residues 12,13,120,125,126,127,128,145
-CHAIN must be a chain identifier such as "A". If chain is "ALL", every chain will be used.
-ATNAME is a PDB atom name such as CA (alpha carbon). Hydrogen names may vary with the forcefield employed. if ALL is given, as the first atom name, all atoms in the selected residues will be consiered.
+A python script is provided to plot this data (See section plotting).
+
+
+### LOVO superposition calculation
+
+ While not strictly a task, goMD can employ LOVO ( 10.1371/journal.pone.0119264\n, 10.1186/1471-2105-8-306) to find the optimal atoms from a selection to superimpose. LOVO is invoked with the option 
+
+```
+gomd -lovo N task pdbname xtcname "selection"
+```
+
+Where N is a number larger than 0, and one every N frames will be reading during the LOVO procedure. The lovo results will be printed in goMD and Gromacs format. The task will be performed afterwards. Reasonable task options are "stop" (dummy task that does nothing after printing the LOVO results) and "super" (which will superimpose the whole trajectory based on the index determined in the LOVO procedure).
+
+* Example:
+
+```
+gomd -lovo 1 stop file.pdb traj.xtc "1-153 A CA"
+```
+
+This will determine the residues with the most rigid/less mobile alpha carbons along the trajectory, among the 1-153 residues of the chain A.
 
 ## Plotting the results
 
 A few Python scripts are included to help with the result visualization.
 
-* ramachandran.py is a simple script that will plot one set of Ramachandran angles (the ones in the columns 2 and 3 of the output file from gomd) along the trajectory, coloring the value for each frame in a different hue, so any conformationa change can be observed. Takes only the goMD Ramachandran output file as input.
+### ramachandran.py 
+A simple script that will plot one set of Ramachandran angles (the ones in the columns 2 and 3 of the output file from gomd) along the trajectory, coloring the value for each frame in a different hue, so any conformationa change can be observed. Takes only the goMD Ramachandran output file as input.
 
-* interfaces.py plots the results of the InterByRes, as the fraction of the trajectory for which each residue in the selection is part of the interface. Use
+### interfaces.py 
+Plots the results of the InterByRes, as the fraction of the trajectory for which each residue in the selection is part of the interface. Use
 
 ```
 interfaces.py -h
@@ -339,12 +401,15 @@ interfaces.py -h
 for details.
 
 
-* plots.py is a rather complete plotting tool for all the other plotting tasks. It is easy to use (for the simplest case of only 1 column of results, or 2 columns in total, it only requires the name of the file) but has a fair bit of options to customize the visualization.  It can plot only the selected columns, set the scale for the y-axis, plot an histogram for the results instead of the default results vs time plot, and more. Plots.py will ignore lines starting with "\#", "@" and "&", which allows it to plot Gromacs-produced xvg files. Use 
+### plots.py 
+plots.py is a rather complete plotting tool for all the other plotting tasks. It is easy to use (for the simplest case of only 1 column of results, or 2 columns in total, it only requires the name of the file) but has a fair bit of options to customize the visualization.  It can plot only the selected columns, set the scale for the y-axis, plot an histogram for the results instead of the default results vs time plot, and more. plots.py will ignore lines starting with "\#", "@" and "&", which allows it to plot Gromacs-produced xvg files. Use 
+In many cases, the only option 
 ```
 plots.py -h
 ```
 for details.
 
-* rdf2gomd.py is a small program to put the results of the rdf task in a regular by-column goMD format, which can then be plotted with plots.py. It supports putting the results of several rdf runs as columns in the same file. It takes only the file(s) as arguments.
+### rdf2gomd.py 
+This is a small program to put the results of the rdf task in a regular by-column goMD format, which can then be plotted with plots.py. It supports putting the results of several rdf runs as columns in the same file. It takes only the file(s) as arguments.
 
 
