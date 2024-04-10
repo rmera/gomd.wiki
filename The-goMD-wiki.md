@@ -74,7 +74,7 @@ Obtains the RMSD of the given selections against the coordinates in the referenc
 gomd RMSD pdbname trajname "selection1" "selection2" ... "selectionN"
 ```
 
-#### Example
+* Example
 
 ```
 gomd RMSD file.pdb traj.dcd  "122-143 A CA,C,O,N"
@@ -90,7 +90,7 @@ Obtains the per-atom RSD of the given selections against the coordinates in the 
 gomd PerAtomRMSD pdbname trajname "selection" 
 ```
 
-#### Example
+* Example
 
 ```
 gomd peratomrmsd file.pdb traj.xtc "1-10 B CA"
@@ -109,7 +109,7 @@ Chains are given as a single string, e.g. "ABC". If the string "ALL" is given, a
 gomd  PerResidueRMSD pdbname trajname "chains" "backboneatomname"
 ```
  
-#### Example
+* Example
 
 ```
 gomd perresiduermsd file.pdb traj.crd "AB" "BB"
@@ -126,7 +126,7 @@ Obtains the _dimer RMSD_, a measure of rigid-body inter-monomer motion between 2
 gomd  dRMSD pdbname xtcname "super4mono1" "super4mono2" "RMSDmonox"
 ```
 
-#### Example
+* Example
 
 ```
 gomd drmsd file.pdb traj.dcd "1-10,20-35,40,42,45-50 A CA" "1-11,20-33,40,44-50 B CA" "1-55 A CA"
@@ -144,7 +144,7 @@ gomd ClosestN pdbname xtcname "selection" "residuename1 residuename2 residuename
 
 Where N is a positive integer. Residue names are given in 3 letter format and refer to the residues that will be considered solvent (commonly, water). Keep in mind that the name for the water molecules will vary with the force-field used (SOL, HOH, WAT, etc). Distances of a residue with itself will not be considered.   
 
-#### Example
+* Example
 
 ```
 gomd closestn file.pdb traj.dcd "124 A ALL" "HOH" 5
@@ -162,7 +162,7 @@ gomd WhithinCutoff pdbname xtcname "selection" "residuename1 residuename2 residu
 
 Where R is a positive float. The rest of the syntax is equivalent to that for ClosestN.
 
-#### Example
+* Example
 ```
 gomd withincutoff file.pdb traj.crd "124 A ALL" "HOH" 4.5
 ```
@@ -178,7 +178,7 @@ Similar to the previous but obtains the RDF (radial distribution function) or MD
 gomd RDF  pdbname xtcname "selection" "residuename1 residuename2 residuenameM" 
 ```
 
-#### Example
+* Example
 
 ```
 gomd rdf file.pdb traj.xtc "63 B ALL" "HOH"
@@ -197,7 +197,7 @@ An even number of selections must be given. If a selection has more than one ato
 gomd distance pdbname xtcname "selection1" "selection2" ... "selectionN" 
 ```
 
-#### Example
+* Example
 
 ```
 gomd distance file.pdb traj.dcd "21 A ALL" "30 A ALL"  "124 A CA" "124 B CA"
@@ -216,7 +216,7 @@ The number of given selections must be a multiple of 3. If a selection has more 
 gomd angle pdbname xtcname "selection1" "selection2" "selection3" ... "selectionN" 
 ```
 
-### Example
+* Example
 
 ```
 gomd angle file.pdb traj.dcd "63 A ND2" "154 A ZN" "80 A ND2"
