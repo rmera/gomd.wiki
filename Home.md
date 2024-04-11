@@ -138,6 +138,29 @@ gomd perresiduermsd file.pdb traj.crd "AB" "BB"
 ```
 Will print, for each frame, the per-residue RMSD of each residue in chains A and B against the residue in file.pdb. The name "BB" is the name of a backbone atom, in this case, the name of the Martini 3 name for the backbone bead.
 
+### Ramachandran
+Given a series of residue ID and chains, will obtain Ramachandran angles for each residue (note that Ramachandran angles are not defined for the first or last residues in a chain!), on each frame of the trajectory. The purpose is to follow a few Ramachandran angles along a trajectory.
+
+After the residue/chain list, the RGB flag can be given, followed by the total number of frames in the trajectory. If these are given, goMD will, in addition to each Ramachandran angle pair, print RGB values for suggested colors for each value, based on both the number of angles requested, and the number of frames that will be read (i.e. taking into account the -begin and -skip flags, if used).
+
+```
+gomd ramachandran pdbname trajname "RESIDUEID1 CHAIN1" ... "RESIDUEIDN CHAINN" [RGB NUMBEROFFRAMES]
+```
+
+* Examples
+
+```
+gomd ramachandran file.gro traj.xtc "2 A" "3 A" "4 A"
+```
+
+Will print, for each frame, values for the phi and psi Ramachandran angles for residues 2, 3, and 4 in the chain A. 
+
+```
+gomd ramachandran file.pdb traj.dcd "5 A" "10 A" "6 B" "11 B"  RGB 1000
+```
+Will print, for each frame, values for the phi and psi Ramachandran angles for residues 5 and 10 of the chain A and 6 and 11 of the chain B. In addition, for each of this residues, and after the respective Ramachandran angles, 3 numbers will be printed, corresponding to the RGB values specifying a suggested color for the corresponding point in the plot. The trajectory is assumed to have 1000 frames, information that will be used to determine the colors.
+
+
 ### ClosestN
 Given a selection, plots the distances for the closest N of an also given list of residue names to the selection, for each frame.
 
@@ -358,7 +381,7 @@ This will determine the residues with the most rigid/less mobile alpha carbons a
 A few Python scripts are included to help with the result visualization.
 
 ### ramachandran.py 
-A simple script that will plot one set of Ramachandran angles (the ones in the columns 2 and 3 of the output file from gomd) along the trajectory, coloring the value for each frame in a different hue, so any conformationa change can be observed. Takes only the goMD Ramachandran output file as input.
+A simple script that will plot one set of Ramachandran angles (the ones in the columns 2 and 3 of the output file from gomd) along the trajectory, coloring the value for each frame in a different hue, so any conformationa change can be observed. Takes the the goMD Ramachandran output file as input, plus a -RGB options if the "RGB" option was given to goMD , and a -trajcolors option if the goMD color suggestions are to be ignored, and, instead, a simple coloring-by-frame scheme is to be used. If the Ramachandran angles to be plot are few enough, they will be plotted in different glyphs to simplify the analysis.
 
 ### interfaces.py 
 Plots the results of the InterByRes, as the fraction of the trajectory for which each residue in the selection is part of the interface. Use
