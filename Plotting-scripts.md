@@ -36,8 +36,8 @@ plots.py -c columns [--histogram true] [--runav N] [--rmsf true] [--tags "tags"]
 1. **--histogram true** If given, this flag causes plots.py to plot a histogram of the values instead of a values vs time plot.
 1. **--runav N** (not valid for histograms or RMSF). Plots a running average of the data with a N-sized window
 1. **--rmsf true** Plots RMSF data instead of property vs time.
-1. **--tags "tagY,tag1,tag2 ... tagN"** There _tagY_, and _tag1_ to _tagN_ are text strings. Defines the legends for the Y axis (_tagY_) and for each plotted series (_tag1_ to _tagN_). If used together with --histogram4.
-defines instead the legend for the **X axis** (as the legend for the Y axis is always "Normalized frequencies" and for each plotted series.
+1. **--tags "tagY,tag1,tag2 ... tagN"** There _tagY_, and _tag1_ to _tagN_ are text strings. Defines the legends for the Y axis (_tagY_) and for each plotted series (_tag1_ to _tagN_). If used together with --histogram.
+defines instead the legend for the **X axis** (as the legend for the Y axis is always "Normalized frequencies" and for each plotted series. Note that tagY,tag1, etc are separated by commas, which means that each tag can contain white spaces.
 
 There are other options available that give finer control of the plot. See
 
