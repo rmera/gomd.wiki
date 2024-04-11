@@ -1,4 +1,3 @@
-## Plotting the results
 
 A few Python scripts are included to help with the result visualization.
 
@@ -11,10 +10,8 @@ ramachandran.py file.dat [-RGB] [-trajcolors]
 ```
 
 
-
-
 ### interfaces.py 
-Plots the results of the InterByRes, as the fraction of the trajectory for which each residue in the selection is part of the interface. Use
+Plots the results of the InterByRes, as the fraction of the trajectory for which each residue in the selection is part of the interface. Remember that Interbyres is an exeperimental feature of goMD. Use:
 
 ```
 interfaces.py -h
