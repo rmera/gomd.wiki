@@ -334,8 +334,8 @@ gomd average pdbname xtcname
 ```
 
 
-### InterByRes
-Takes 2 selections and, for each frame, prints the ID for the residues in each selection that are part of the interface between both selections in that frame. The residue IDs are returned as floatint point numbers (for instance 1.0, 50.0), but they are, of course, integer numbers, so the zero after the decimal point can be discarded safely. If both selections belong to different chains, the residues for the second selections will be printed as negative numbers, just do distinguish between chains.  **This feature/task is experimental**.
+### InterByRes (experimental feature/task)
+Takes 2 selections and, for each frame, prints the ID for the residues in each selection that are part of the interface between both selections in that frame. The residue IDs are returned as floatint point numbers (for instance 1.0, 50.0), but they are, of course, integer numbers, so the zero after the decimal point can be discarded safely. If both selections belong to different chains, the residues for the second selections will be printed as negative numbers, just do distinguish between chains.
 
 ```
 gomd interByRes pdbname xtcname "selection1" "selection2"
