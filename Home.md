@@ -57,9 +57,9 @@ Where N is the frame number, distance_1-20 is the distance between the alpha car
 A few lines of output could be:
 
 ```
-0  10.340  12.011
-1   9.800  13.001
-2  11.501  11.587
+1  10.340  12.011
+2   9.800  13.001
+3  11.501  11.587
 ...
 ```
 
@@ -350,9 +350,9 @@ gomd interbyres file.pdb traj.dcd "1-30 A ALL" "1-30 B ALL"
 Will print, for each frame, the ID of the residues that form part of the interface between residues 1-30 of the chain A and 1-30 of the chain B. Blank spaces will be written in place of residues _not_ in the interface. The residue IDs will be printed with a meaningless decimal point, and the residues of the chain B will be printed with a minus sign. Some lines from this run could be something like:
 
 ```
-0  1.0     5.0     7.0  8.0  10.0                                            -1.0       -4.0       -7.0        -10.0        
-1  1.0             7.0  8.0  10.0                                            -1.0           -5.0   -7.0        -10.0   
-2  1.0     5.0     7.0  8.0  10.0                                            -1.0       -4.0       -7.0                      
+1  1.0     5.0     7.0  8.0  10.0                                            -1.0       -4.0       -7.0        -10.0        
+2  1.0             7.0  8.0  10.0                                            -1.0           -5.0   -7.0        -10.0   
+3  1.0     5.0     7.0  8.0  10.0                                            -1.0       -4.0       -7.0                      
 ```
 
 A python script is provided to plot this data (See section plotting).
