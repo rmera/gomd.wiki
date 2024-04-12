@@ -11,7 +11,8 @@ ramachandran.py file.dat [-RGB] [-trajcolors]
 
 
 ### interfaces.py 
-Plots the results of the InterByRes, as the fraction of the trajectory for which each residue in the selection is part of the interface. Remember that Interbyres is an exeperimental feature of goMD.  Requites the goMD-produced data and N, the total number of residues in the protein
+**Please note that InterByRes is an experimental feature of goMD**
+Plots the results of the InterByRes, as the fraction of the trajectory for which each residue in the selection is part of the interface. Requites the goMD-produced data and N, the total number of residues in the protein
 
 ```
 interfaces.py  gomd_data.dat N
