@@ -38,7 +38,7 @@ Examples of valid selections are:
 
 ## goMD output
 
-Most of the goMD tasks (see below) will print the results to the screen, one line of output per frame.
+Most of the goMD tasks (see below) will print the results to the screen (stdout), one line of output per frame.
 Each line contains the frame number (starting from 0) and the output fields. These will depend on the task,
 and on the selections given. For instance, this call:
 
@@ -64,7 +64,7 @@ A few lines of output could be:
 ```
 
 
-Other tasks will print different amounts of numbers per line (for instance, the task Angle prints 1 number for every 3 selections it is given). Note that the included script _plots.py_ has been written to plot this sort of data. (see below).
+Other tasks will print different amounts of numbers per line (for instance, the task Angle prints 1 number for every 3 selections it is given). In general, you'll want to redirect goMD's output to a file, and use [one of the included scripts](https://github.com/rmera/gomd/wiki/Plotting-scripts), to plot the data.
 
 There are a few cases where a task does not print useful information in this fashion. The RDF tasks, which calculates radial distribution functions, does not produce useful output for each frame. Rather, all the frames are combined to produce the output. In this task, each Nth line will contain the "updated" RDF of the N lines read so far. This means that only the last line contains the RDF for the whole trajectory.
 
