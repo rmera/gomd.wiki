@@ -11,12 +11,20 @@ ramachandran.py file.dat [-RGB] [-trajcolors]
 
 
 ### interfaces.py 
-Plots the results of the InterByRes, as the fraction of the trajectory for which each residue in the selection is part of the interface. Remember that Interbyres is an exeperimental feature of goMD. Use:
+Plots the results of the InterByRes, as the fraction of the trajectory for which each residue in the selection is part of the interface. Remember that Interbyres is an exeperimental feature of goMD.  Requites the goMD-produced data and N, the total number of residues in the protein
+
+```
+interfaces.py  gomd_data.dat N
+```
+
+If the interface in study is one between two different chains, an additional argument, the "chain offset" (--co) is needed. That will correspond to the number that has to be added to the ID of the residues from the second Chain, or to the sum of total residues in all chains of the protein before that of the second monomer. As an example: Say the interface in study is that between monomers B and C. Monomer A has 50 residues, and monomer B has 40 residues. In that case, the options "--co 90" needs to be provided. If the interface in study is between two parts of the same monomer/chain, the "--co" options should not be given.
+
+See: 
 
 ```
 interfaces.py -h
 ```
-for details.
+for more information
 
 
 ### plots.py 
@@ -36,7 +44,7 @@ plots.py -c columns [--histogram true] [--runav N] [--rmsf true] [--tags "tags"]
 1. **--tags "tagY,tag1,tag2 ... tagN"** There _tagY_, and _tag1_ to _tagN_ are text strings. Defines the legends for the Y axis (_tagY_) and for each plotted series (_tag1_ to _tagN_). If used together with --histogram.
 defines instead the legend for the **X axis** (as the legend for the Y axis is always "Normalized frequencies" and for each plotted series. Note that tagY,tag1, etc are separated by commas, which means that each tag can contain white spaces.
 
-There are other options available that give finer control of the plot. See
+There are other options available that give finer control of the plot (such as limiting the range of the plot in X and/or on Y). See
 
 ```
 plots.py -h
