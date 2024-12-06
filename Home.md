@@ -360,7 +360,7 @@ A python script is provided to plot this data (See section plotting).
 
 ## LOVO superposition calculation
 
- While not strictly a task, goMD can employ LOVO ( 10.1371/journal.pone.0119264\n, 10.1186/1471-2105-8-306) to find the optimal atoms from a selection to superimpose. LOVO is invoked with the option 
+ While not strictly a task, goMD can employ LOVO (see: 10.1371/journal.pone.0119264, 10.1186/1471-2105-8-306) to find the optimal atoms from a selection to superimpose. LOVO is invoked with the option 
 
 ```
 gomd -lovo N task pdbname xtcname "selection"
